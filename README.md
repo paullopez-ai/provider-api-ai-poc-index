@@ -35,7 +35,6 @@ This collection demonstrates what becomes possible when you connect those two la
 | | |
 |---|---|
 | **GitHub** | [paullopez-ai/payer-auth-intelligence](https://github.com/paullopez-ai/payer-auth-intelligence) |
-| **Live Demo** | Requires AWS |
 | **Primary API** | Optum Real Prior Authorization (payer-side adapter) |
 | **AI Layer** | Claude Sonnet via Anthropic SDK / Amazon Bedrock (LLM-agnostic) |
 | **Cloud Platform** | AWS (production) |
@@ -133,12 +132,12 @@ Infrastructure provisioned via AWS CDK (infrastructure/)
 **Purpose:**
 Prior Auth Radar gives clinical and administrative staff an AI-powered interface to initiate, track, and resolve prior authorization requests in real time. Instead of navigating complex payer portals, staff describe the clinical scenario in natural language and the system determines authorization requirements, surfaces relevant payer criteria, and guides the submission process.
 
-This repo contains two independent implementations: a Next.js/Vercel app for rapid API demonstration, and a fully separate AWS production implementation hosted on ECS with Claude via Bedrock and pgvector on RDS for multi-turn clinical reasoning. The two implementations do not share infrastructure.
+This repo contains two independent implementations: a Next.js app for rapid API demonstration, and a fully separate AWS production implementation hosted on ECS with Claude via Bedrock and pgvector on RDS for multi-turn clinical reasoning. The two implementations do not share infrastructure.
 
 **Healthcare Value:**
 Prior authorization is the single largest source of care delay in the U.S. system. 93% of physicians report that PA delays necessary care. This tool closes the gap between the clinical order and the coverage decision, targeting same-visit resolution where the underlying API supports it.
 
-**Implementation 1: Next.js Demo (Vercel)**
+**Implementation 1: Next.js Demo**
 Next.js 15, TypeScript, Tailwind CSS, Optum Real Prior Auth API, synthetic mock data fallback for demo mode.
 
 **Implementation 2: AWS Production**
@@ -153,7 +152,7 @@ Node.js backend, Claude via Amazon Bedrock, pgvector on Amazon RDS (vector memor
  IMPLEMENTATION 1: Next.js Demo
 ┌─────────────────────────────────────────────────────────────┐
 │                     Prior Auth Radar                        │
-│                    (Next.js / Vercel)                       │
+│                        (Next.js)                            │
 └───────────────────┬─────────────────────────────────────────┘
                     │
          ┌──────────▼──────────┐
@@ -205,12 +204,12 @@ Infrastructure provisioned via Terraform (infrastructure/)
 **Purpose:**
 Patient Cost Clarity translates Optum Real cost transparency data into plain-language patient estimates. Providers enter procedure codes and patient insurance details; the application returns real-time cost estimates enriched with AI-generated explanations that front-desk staff can communicate confidently without clinical coding expertise.
 
-This repo contains two independent implementations: a Next.js/Vercel app for rapid API demonstration, and a fully separate Azure production implementation hosted on Azure Container Apps with Azure OpenAI GPT-5.4, Semantic Kernel orchestration, Azure AI Search for RAG, and Application Insights for observability. The two implementations do not share infrastructure.
+This repo contains two independent implementations: a Next.js app for rapid API demonstration, and a fully separate Azure production implementation hosted on Azure Container Apps with Azure OpenAI GPT-5.4, Semantic Kernel orchestration, Azure AI Search for RAG, and Application Insights for observability. The two implementations do not share infrastructure.
 
 **Healthcare Value:**
 Surprise billing is a top driver of patient dissatisfaction and post-visit disputes. Federal price transparency requirements are expanding. Giving patients accurate cost estimates at scheduling or check-in reduces billing disputes, improves collection rates, and rebuilds trust at a critical touchpoint. The AI layer ensures the response is readable by a patient, not just a billing specialist.
 
-**Implementation 1: Next.js Demo (Vercel)**
+**Implementation 1: Next.js Demo**
 Next.js 15, TypeScript, Tailwind CSS, Optum Real Cost Transparency API, synthetic mock data fallback for demo mode.
 
 **Implementation 2: Azure Production**
@@ -225,7 +224,7 @@ Node.js backend, Azure OpenAI GPT-5.4, Semantic Kernel (orchestration), Azure AI
  IMPLEMENTATION 1: Next.js Demo
 ┌─────────────────────────────────────────────────────────────┐
 │                  Patient Cost Clarity                       │
-│                    (Next.js / Vercel)                       │
+│                        (Next.js)                            │
 └───────────────────┬─────────────────────────────────────────┘
                     │
          ┌──────────▼──────────┐
@@ -286,7 +285,7 @@ Next.js 15, TypeScript, Tailwind CSS, Optum Real Eligibility API (sandbox), Clau
 ```
 ┌─────────────────────────────────────────────────────────────┐
 │             Optum Real Eligibility Starter                  │
-│                    (Next.js / Vercel)                       │
+│                        (Next.js)                            │
 └───────────────────┬─────────────────────┬───────────────────┘
                     │                     │
          ┌──────────▼──────────┐ ┌────────▼────────────┐
@@ -328,7 +327,7 @@ Next.js 15, TypeScript, Tailwind CSS, Optum Real Claim Pre-Check API (sandbox), 
 ```
 ┌─────────────────────────────────────────────────────────────┐
 │                    Claim Pre-Check                          │
-│                    (Next.js / Vercel)                       │
+│                        (Next.js)                            │
 └───────────────────┬─────────────────────┬───────────────────┘
                     │                     │
          ┌──────────▼──────────┐ ┌────────▼────────────┐
@@ -370,7 +369,7 @@ Next.js 15, TypeScript, Tailwind CSS, Optum Real Claim Status API (sandbox), Cla
 ```
 ┌─────────────────────────────────────────────────────────────┐
 │                  Claim Status Radar                         │
-│                    (Next.js / Vercel)                       │
+│                        (Next.js)                            │
 └───────────────────┬─────────────────────┬───────────────────┘
                     │                     │
          ┌──────────▼──────────┐ ┌────────▼────────────┐
@@ -414,7 +413,7 @@ All POCs in this collection follow the same foundational design decisions.
 | AWS Production (prior-auth-radar) | Claude via Amazon Bedrock, pgvector on RDS, Amazon ECS, Terraform |
 | Azure Production (patient-cost-clarity-starter) | Azure OpenAI GPT-5.4, Semantic Kernel, Azure AI Search, Azure Container Apps, Bicep |
 | Observability (Azure) | Application Insights |
-| All other POCs | Next.js 15, TypeScript, Tailwind CSS, Vercel, Claude Sonnet direct |
+| All other POCs | Next.js 15, TypeScript, Tailwind CSS, Claude Sonnet direct |
 | Data | Synthetic mock data (HIPAA-compliant patterns) |
 
 ---
