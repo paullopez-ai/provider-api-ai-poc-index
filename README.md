@@ -6,7 +6,7 @@
 
 A curated index of proof-of-concept applications demonstrating how healthcare providers can harness **Optum Real APIs** combined with **generative AI** (Claude, OpenAI) to eliminate administrative friction, accelerate revenue cycle operations, and surface real-time clinical intelligence at the point of care.
 
-Each POC in this collection is a working, deployable application built on a **HIPAA-conscious, LLM-agnostic architecture** using Next.js, deployed on Vercel. All demo environments use synthetic mock data only. No real patient data is transmitted in any application.
+Each POC in this collection is a working, deployable application built on a **HIPAA-conscious, LLM-agnostic architecture** using Next.js. All demo environments use synthetic mock data only. No real patient data is transmitted in any application.
 
 > **This repository contains no application code.** It serves as the master index, navigation hub, and architecture reference for the full POC collection.
 
@@ -125,7 +125,6 @@ Infrastructure provisioned via AWS CDK (infrastructure/)
 | | |
 |---|---|
 | **GitHub** | [paullopez-ai/prior-auth-radar](https://github.com/paullopez-ai/prior-auth-radar) |
-| **Live Demo** | [prior-auth-radar.vercel.app](https://prior-auth-radar.vercel.app) |
 | **Primary API** | Optum Real Prior Authorization |
 | **AI Layer** | Claude via Amazon Bedrock |
 | **Cloud Platform** | AWS (production) |
@@ -198,7 +197,6 @@ Infrastructure provisioned via Terraform (infrastructure/)
 | | |
 |---|---|
 | **GitHub** | [paullopez-ai/patient-cost-clarity-starter](https://github.com/paullopez-ai/patient-cost-clarity-starter) |
-| **Live Demo** | [patient-cost-clarity-starter.vercel.app](https://patient-cost-clarity-starter.vercel.app) |
 | **Primary API** | Optum Real Cost Transparency |
 | **AI Layer** | Azure OpenAI GPT-5.4 + Semantic Kernel |
 | **Cloud Platform** | Azure (production) |
@@ -271,7 +269,6 @@ Infrastructure provisioned via Bicep
 | | |
 |---|---|
 | **GitHub** | [paullopez-ai/optum-real-eligibility-starter](https://github.com/paullopez-ai/optum-real-eligibility-starter) |
-| **Live Demo** | Coming soon (Vercel deployment pending) |
 | **Primary API** | Optum Real Eligibility |
 | **AI Layer** | Claude / OpenAI (LLM-agnostic via env variable) |
 
@@ -282,7 +279,7 @@ The Eligibility Starter provides a clean interface for real-time eligibility ver
 Eligibility verification failures are one of the top causes of claim denials. Manual eligibility checks via phone or payer portals average 8-12 minutes per patient. For a 30-provider group practice seeing 200 patients per day, that is a meaningful operational cost. Real-time API-based verification with AI interpretation reduces this to seconds and surfaces issues before the patient encounter begins.
 
 **Tech Stack:**
-Next.js 15, TypeScript, Tailwind CSS, Optum Real Eligibility API (sandbox), Claude Sonnet / OpenAI GPT-5.4 (switchable), Vercel deployment (pending), synthetic mock data for demo mode.
+Next.js 15, TypeScript, Tailwind CSS, Optum Real Eligibility API (sandbox), Claude Sonnet / OpenAI GPT-5.4 (switchable), synthetic mock data for demo mode.
 
 **Architecture:**
 
@@ -314,7 +311,6 @@ Next.js 15, TypeScript, Tailwind CSS, Optum Real Eligibility API (sandbox), Clau
 | | |
 |---|---|
 | **GitHub** | [paullopez-ai/claim-precheck](https://github.com/paullopez-ai/claim-precheck) |
-| **Live Demo** | [claim-precheck-starter.vercel.app](https://claim-precheck-starter.vercel.app) |
 | **Primary API** | Optum Real Claim Pre-Check |
 | **AI Layer** | Claude / OpenAI (LLM-agnostic via env variable) |
 
@@ -325,7 +321,7 @@ Claim Pre-Check runs a submitted claim through Optum Real's validation engine be
 54% of initially denied claims are ultimately paid after appeal, meaning most denials represent rework costs rather than coverage decisions. The average cost to rework a denied claim is $25-$118 depending on complexity. Pre-submission validation eliminates the rework cycle at the source. For a mid-size health system processing 10,000 claims per month, even a 20% reduction in denials generates significant cost savings.
 
 **Tech Stack:**
-Next.js 15, TypeScript, Tailwind CSS, Optum Real Claim Pre-Check API (sandbox), Claude Sonnet / OpenAI GPT-5.4 (switchable), Vercel deployment, API console with mock/sandbox toggle.
+Next.js 15, TypeScript, Tailwind CSS, Optum Real Claim Pre-Check API (sandbox), Claude Sonnet / OpenAI GPT-5.4 (switchable), API console with mock/sandbox toggle.
 
 **Architecture:**
 
@@ -357,7 +353,6 @@ Next.js 15, TypeScript, Tailwind CSS, Optum Real Claim Pre-Check API (sandbox), 
 | | |
 |---|---|
 | **GitHub** | [paullopez-ai/claim-status-radar-starter](https://github.com/paullopez-ai/claim-status-radar-starter) |
-| **Live Demo** | Coming soon (Vercel deployment pending) |
 | **Primary API** | Optum Real Claim Status |
 | **AI Layer** | Claude / OpenAI (LLM-agnostic via env variable) |
 
@@ -368,7 +363,7 @@ Claim Status Radar surfaces real-time claim status from Optum's payer network an
 Billing staff spend a significant portion of their day on status calls to payers, each taking 8-20 minutes. Real-time programmatic status access eliminates the call entirely. The AI layer converts cryptic claim status codes into a prioritized action queue, which is the difference between a status lookup tool and an actual workflow accelerator.
 
 **Tech Stack:**
-Next.js 15, TypeScript, Tailwind CSS, Optum Real Claim Status API (sandbox), Claude Sonnet / OpenAI GPT-5.4 (switchable), Vercel deployment (pending), synthetic mock data for demo mode.
+Next.js 15, TypeScript, Tailwind CSS, Optum Real Claim Status API (sandbox), Claude Sonnet / OpenAI GPT-5.4 (switchable), synthetic mock data for demo mode.
 
 **Architecture:**
 
@@ -414,7 +409,6 @@ All POCs in this collection follow the same foundational design decisions.
 | Layer | Technology |
 |---|---|
 | Demo Framework | Next.js 15 (App Router), TypeScript, Tailwind CSS |
-| Demo Hosting | Vercel |
 | Payer Data | Optum Real APIs (sandbox / mock) |
 | AWS Production (payer-auth-intelligence) | Claude Sonnet via Amazon Bedrock, LangGraph.js StateGraph, DynamoDB, Lambda, Amplify, AWS CDK |
 | AWS Production (prior-auth-radar) | Claude via Amazon Bedrock, pgvector on RDS, Amazon ECS, Terraform |
